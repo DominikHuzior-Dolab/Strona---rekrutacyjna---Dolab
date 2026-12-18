@@ -1,0 +1,74 @@
+.area {
+  position: relative;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-accent-a50) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-accent-a50) 1px, transparent 1px);
+  background-size: var(--grid-unit) var(--grid-unit);
+  -webkit-mask-image: radial-gradient(
+    circle at var(--rx) var(--ry),
+    transparent calc(var(--radar-r) - var(--radar-band)),
+    #000 var(--radar-r),
+    transparent calc(var(--radar-r) + var(--radar-band))
+  );
+  mask-image: radial-gradient(
+    circle at var(--rx) var(--ry),
+    transparent calc(var(--radar-r) - var(--radar-band)),
+    #000 var(--radar-r),
+    transparent calc(var(--radar-r) + var(--radar-band))
+  );
+  animation: ripple var(--dur-ripple) var(--ease-ripple) both;
+}
+
+.pulse {
+  position: absolute;
+  left: var(--rx);
+  top: var(--ry);
+  width: var(--pulse-size);
+  height: var(--pulse-size);
+  margin: calc(var(--pulse-size) / -2) 0 0 calc(var(--pulse-size) / -2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulse var(--dur-pulse) ease-out both;
+}
+
+@keyframes ripple {
+  0% {
+  --radar-r: 0;
+    opacity: 1;
+  }
+  100% {
+  --radar-r: var(--radar-reach);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple,
+  .pulse {
+    display: none;
+  }
+}

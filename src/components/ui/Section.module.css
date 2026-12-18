@@ -1,0 +1,22 @@
+.section {
+  position: relative;
+  padding: var(--section-pad-y) var(--gutter);
+}
+
+.bordered {
+  border-top: 1px solid var(--color-line-accent);
+  border-bottom: 1px solid var(--color-line-accent);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0 0 var(--space-48);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-h2);
+}
