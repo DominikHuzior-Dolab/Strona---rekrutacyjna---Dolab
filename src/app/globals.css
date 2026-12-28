@@ -145,6 +145,12 @@
   --hero-map-basis: 26.25rem;
   --hero-map-min: 18.75rem;
   --card-min: 15.625rem;
+  --project-min: 28rem;
+  --project-pad: clamp(1.25rem, 4vw, 2rem);
+  --feed-min: 15rem;
+  --feed-max: 17.625rem;
+  --fs-project: clamp(1.3125rem, 2.4vw, 2rem);
+  --fs-feed: clamp(1.375rem, 2vw, 1.75rem);
   --step-min: 15rem;
   --module-card-min-h: 15rem;
   --join-intro-basis: 20rem;

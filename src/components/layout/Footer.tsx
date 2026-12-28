@@ -1,7 +1,7 @@
 import Image from "next/image";
 import crest from "@/assets/images/crest-dlnt.webp";
 import { FooterTiles } from "./FooterTiles";
-import { HOME_URL, ORG_NAME } from "./navigation";
+import { HOME_URL, INSTAGRAM_URL, ORG_NAME } from "./navigation";
 import styles from "./Footer.module.css";
 
 const EMAIL = "kontakt@dolnyslask.tech";
@@ -49,7 +49,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://www.instagram.com/dolnyslask.tech"
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}

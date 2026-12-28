@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import styles from "./Button.module.css";
 
 export type ButtonVariant = "primary" | "secondary";
-export type ButtonSize = "sm" | "md" | "lg" | "menu" | "submit";
+export type ButtonSize = "sm" | "md" | "lg" | "menu" | "submit" | "card";
 
 export function buttonClassName(
   variant: ButtonVariant,

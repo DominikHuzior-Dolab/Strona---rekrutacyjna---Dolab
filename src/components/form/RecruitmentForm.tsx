@@ -167,8 +167,7 @@ export function RecruitmentForm() {
             aria-describedby={describedBy("consent")}
           />
           <span>
-            Wyrażam zgodę na przetwarzanie moich danych w celu rozpatrzenia zgłoszenia i kontaktu.{" "}
-            <b className={styles.badge}>klauzula do zatwierdzenia</b>
+            Wyrażam zgodę na przetwarzanie moich danych w celu rozpatrzenia zgłoszenia i kontaktu.
           </span>
         </label>
         <p id="f-consent-err" className={styles.error}>

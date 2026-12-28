@@ -2,38 +2,82 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--project-min)), 1fr));
   gap: var(--space-32);
 }
 
 .card {
-  overflow: hidden;
-}
-
-.photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-surface-placeholder);
-  color: var(--color-text-muted);
-  font-size: var(--fs-caption);
+  flex-direction: column;
+  padding: var(--project-pad);
 }
 
-.body {
-  padding: var(--space-24);
+.shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-placeholder);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin: var(--space-28) 0 var(--space-16);
 }
 
 .title {
-  margin-bottom: var(--space-8);
-  font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-project);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-status);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-accent);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-badge);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badgeDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-a50);
 }
 
 .text {
   font-size: var(--fs-small);
-  line-height: var(--lh-text);
+  line-height: var(--lh-relaxed);
   color: var(--color-text-muted);
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: var(--space-24);
+}
+
+.footer::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: var(--space-24);
+  background: var(--color-line);
 }

@@ -13,7 +13,7 @@ import styles from "./FooterTiles.module.css";
 
 const TILES: { path: string; label: string; text: string; image: StaticImageData }[] = [
   { path: "/o-nas", label: "O nas", text: "Misja i filary działania", image: about },
-  { path: "/ludzie", label: "Ludzie", text: "Zespół, który to tworzy", image: people },
+  { path: "/projekty", label: "Nasze projekty", text: "Narzędzia i infrastruktura danych", image: people },
   { path: "/steve", label: "Steve", text: "Zapytaj naszego przewodnika AI", image: steve },
   { path: "/dolacz", label: "Dołącz", text: "Zostań częścią DoLab", image: join },
   { path: "/partnerstwo", label: "Partnerstwo", text: "Współpraca z instytucjami i firmami", image: partnership },
