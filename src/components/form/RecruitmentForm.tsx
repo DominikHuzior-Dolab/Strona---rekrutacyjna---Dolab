@@ -20,7 +20,7 @@ const AREAS = [
 const PLACES = [
   "Wrocław",
   "Okolice Wrocławia",
-  "Inny powiat na Dolnym Śląsku",
+  "Inny powiat/gmina na Dolnym Śląsku",
   "Spoza Dolnego Śląska",
 ] as const;
 
