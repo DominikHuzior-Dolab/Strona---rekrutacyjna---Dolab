@@ -94,7 +94,6 @@
   background: var(--color-line);
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .grid {
     grid-template-columns: none;

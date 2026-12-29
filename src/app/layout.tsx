@@ -4,7 +4,6 @@ import { CookieConsent } from "@/components/cookies/CookieConsent";
 import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import "./globals.css";
 
-// Pełny Geist w jednym pliku, z polskimi znakami. Bez pobierania z Google przy budowaniu.
 const geist = localFont({
   src: "../assets/fonts/geist-pl.woff2",
   variable: "--font-geist",

@@ -37,7 +37,6 @@
   max-width: 40rem;
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .container {
     gap: var(--space-24);

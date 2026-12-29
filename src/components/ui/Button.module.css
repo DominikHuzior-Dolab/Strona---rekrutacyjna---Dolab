@@ -171,7 +171,6 @@
   box-shadow: 0 0 28px rgba(250, 188, 6, 0.45);
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .md,
   .md.secondary {

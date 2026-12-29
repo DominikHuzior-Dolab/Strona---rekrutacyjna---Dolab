@@ -77,7 +77,6 @@
   margin: 0 auto;
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .inner {
     padding-block: var(--space-32);

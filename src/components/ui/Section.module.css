@@ -25,7 +25,6 @@
   text-align: center;
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .title {
     margin-bottom: var(--space-24);

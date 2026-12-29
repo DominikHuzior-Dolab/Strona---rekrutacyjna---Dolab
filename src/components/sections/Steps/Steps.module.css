@@ -10,7 +10,6 @@
   padding: var(--space-32);
 }
 
-/* Render na czerni: tryb lighten chowa tło, a zostawia poświatę cyfr. */
 .number {
   width: 11rem;
   max-width: 100%;
@@ -48,7 +47,6 @@
   }
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .list {
     grid-template-columns: none;

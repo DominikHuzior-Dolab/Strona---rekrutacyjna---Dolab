@@ -78,7 +78,6 @@
   padding: var(--space-32) 0 var(--space-24);
 }
 
-/* Scena jest szersza niż kolumna: lewa kanapa wchodzi pod tekst, prawa znika w gradiencie. */
 .image {
   width: 116%;
   max-width: none;
@@ -133,7 +132,6 @@
   }
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .media {
     padding: var(--space-16) 0;
@@ -175,7 +173,6 @@
   }
 }
 
-/* Tablet */
 @media (min-width: 37.5rem) and (max-width: 56.24rem) {
   .image {
     width: 78%;

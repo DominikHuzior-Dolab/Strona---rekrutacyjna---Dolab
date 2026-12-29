@@ -158,7 +158,6 @@
   }
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .feed {
     margin-top: var(--space-32);

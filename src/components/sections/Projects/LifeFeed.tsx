@@ -14,7 +14,6 @@ type Post = {
   alt: string;
   href?: string;
   video?: boolean;
-  /** Kadr dla zdjęć wyższych niż 4:5 (object-position). */
   position?: string;
 };
 

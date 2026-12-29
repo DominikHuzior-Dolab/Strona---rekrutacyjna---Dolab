@@ -273,7 +273,6 @@
   color: var(--color-text-faint);
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .container {
     padding: var(--space-32) var(--gutter) 0;

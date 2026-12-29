@@ -239,7 +239,6 @@
   color: var(--color-text-muted);
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   .form {
     gap: var(--space-12);

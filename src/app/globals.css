@@ -165,7 +165,6 @@ a {
   }
 }
 
-/* Telefon */
 @media (max-width: 37.49rem) {
   :root {
     --gutter: 1.25rem;
