@@ -1,10 +1,8 @@
-import type { ComponentType } from "react";
 import Image from "next/image";
 import handshake from "@/assets/images/steve-i-student.webp";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
-import { CommunicationIcon, CoordinationIcon, SocialIcon, TechIcon } from "./ModuleIcons";
 import styles from "./Modules.module.css";
 
 type Point = { title: string; text: string };
@@ -19,13 +17,6 @@ const EXPECTATIONS: Point[] = [
   { title: "Bierzesz zadanie", text: "i je dowozisz" },
   { title: "Jesteś na czas", text: "i dajesz znać, gdy coś nie idzie" },
   { title: "Chcesz się uczyć", text: "nie musisz znać się na IT" },
-];
-
-const AREAS: { title: string; Icon: ComponentType }[] = [
-  { title: "Technologia, AI i dane", Icon: TechIcon },
-  { title: "Działania społeczne", Icon: SocialIcon },
-  { title: "Komunikacja", Icon: CommunicationIcon },
-  { title: "Koordynacja projektów", Icon: CoordinationIcon },
 ];
 
 function Points({ title, items, accent }: { title: string; items: Point[]; accent?: boolean }) {
@@ -72,14 +63,6 @@ export function Modules() {
           <span className={styles.credit}>Ilustracja: AI</span>
         </div>
       </div>
-      <ul className={styles.areas} aria-label="Obszary, w których możesz działać">
-        {AREAS.map(({ title, Icon }) => (
-          <li key={title}>
-            <Icon />
-            {title}
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

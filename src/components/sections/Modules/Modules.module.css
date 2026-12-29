@@ -96,30 +96,12 @@
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 72%, transparent 88%);
 }
 
-.areas {
-  list-style: none;
-  margin-top: var(--space-32);
-  padding: 0;
-  display: grid;
-  gap: var(--space-16) var(--space-24);
-}
-
-.areas li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--color-text-label);
-}
-
 @media (min-width: 37.5rem) {
   .copy {
     padding: var(--space-32);
   }
 
-  .columns,
-  .areas {
+  .columns {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -131,11 +113,6 @@
 
   .copy {
     padding: var(--space-48) 0 var(--space-48) var(--space-48);
-  }
-
-  .areas {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
   }
 
   .media {
@@ -163,28 +140,4 @@
     margin-left: -20%;
     mask-image: linear-gradient(90deg, transparent, #000 20%, #000 70%, transparent 94%);
   }
-}
-
-.icon {
-  display: block;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  overflow: visible;
-  stroke: var(--color-accent);
-  filter: drop-shadow(0 0 3px rgba(250, 188, 6, 0.75)) drop-shadow(0 0 8px rgba(250, 188, 6, 0.35));
-}
-
-.iconBed {
-  stroke: var(--color-line);
-}
-
-.iconNode {
-  fill: var(--color-bg);
-  stroke: var(--color-text);
-}
-
-.iconHub {
-  fill: var(--color-accent);
-  stroke: var(--color-bg);
 }
