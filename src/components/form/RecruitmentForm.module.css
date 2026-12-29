@@ -40,7 +40,9 @@
 }
 
 .row > .field {
-  flex: 1 1 13.75rem;
+  flex-grow: 1;
+  width: 15.5rem;
+  min-width: 0;
 }
 
 .field {

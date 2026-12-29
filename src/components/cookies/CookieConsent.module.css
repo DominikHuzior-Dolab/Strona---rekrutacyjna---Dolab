@@ -3,8 +3,9 @@
   right: var(--space-16);
   bottom: var(--space-16);
   z-index: 30;
-  width: min(30rem, calc(100% - 2 * var(--space-16)));
-  max-height: calc(100dvh - 2 * var(--space-16));
+  width: 30rem;
+  max-width: 90%;
+  max-height: 90dvh;
   overflow-y: auto;
   padding: var(--space-24);
   background-color: var(--color-surface);
@@ -34,7 +35,7 @@
 }
 
 .button {
-  flex: 1 1 auto;
+  flex-grow: 1;
   min-height: var(--tap);
   padding: 0 var(--space-16);
   background-color: transparent;
@@ -57,8 +58,9 @@
 }
 
 .dialog {
-  width: min(34rem, calc(100% - 2 * var(--space-16)));
-  max-height: calc(100dvh - 2 * var(--space-16));
+  width: 34rem;
+  max-width: 90%;
+  max-height: 90dvh;
   padding: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-line);

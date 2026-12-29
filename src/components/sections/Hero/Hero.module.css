@@ -20,7 +20,8 @@
 }
 
 .copy {
-  flex: 1 1 32.5rem;
+  flex-grow: 1;
+  width: 32.5rem;
   max-width: 38.75rem;
 }
 
@@ -70,8 +71,8 @@
 }
 
 .mapWrap {
-  flex: 1 1 26.25rem;
-  min-width: min(100%, 18.75rem);
+  flex-grow: 1;
+  width: 26.25rem;
   max-width: 38.75rem;
   margin: 0 auto;
 }

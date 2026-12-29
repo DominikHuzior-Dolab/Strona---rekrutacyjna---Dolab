@@ -1,6 +1,6 @@
 .nav {
-  flex: 999 1 30rem;
-  min-width: 0;
+  flex-grow: 1;
+  width: 30rem;
   container: tiles / inline-size;
 }
 
