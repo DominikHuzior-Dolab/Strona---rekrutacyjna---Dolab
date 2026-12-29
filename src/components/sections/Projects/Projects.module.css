@@ -2,7 +2,7 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-32);
 }
 
@@ -92,4 +92,56 @@
   height: 1px;
   margin-bottom: var(--space-24);
   background: var(--color-line);
+}
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: var(--space-12);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: var(--space-16);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) transparent;
+  }
+
+  .card {
+    padding: var(--space-16);
+    scroll-snap-align: start;
+  }
+
+  .head {
+    flex-wrap: nowrap;
+    margin: var(--space-16) 0 var(--space-8);
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .badge {
+    padding-inline: var(--space-8);
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+
+  .text {
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+  }
+
+  .footer {
+    padding-top: var(--space-16);
+  }
+
+  .footer::before {
+    display: none;
+  }
 }

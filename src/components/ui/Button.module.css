@@ -170,3 +170,23 @@
 .card.primary {
   box-shadow: 0 0 28px rgba(250, 188, 6, 0.45);
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .md,
+  .md.secondary {
+    gap: var(--space-8);
+    min-height: 3.25rem;
+    padding: 0 var(--space-16);
+    font-size: 0.9375rem;
+  }
+
+  .lg {
+    min-height: 3.25rem;
+    font-size: 1.125rem;
+  }
+
+  .card {
+    width: 100%;
+  }
+}

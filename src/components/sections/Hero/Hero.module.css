@@ -76,3 +76,36 @@
   max-width: 38.75rem;
   margin: 0 auto;
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .inner {
+    padding-block: var(--space-32);
+  }
+
+  .container {
+    gap: var(--space-24);
+  }
+
+  .lead {
+    margin-top: var(--space-16);
+    font-size: 1rem;
+    line-height: 1.625rem;
+  }
+
+  .actions {
+    gap: var(--space-8);
+    margin-top: var(--space-24);
+  }
+
+  .actions > a {
+    flex: 1 1 auto;
+    padding-inline: var(--space-8);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .mapWrap {
+    max-width: 17rem;
+  }
+}

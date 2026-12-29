@@ -164,3 +164,11 @@ a {
     transition-duration: 0.01s !important;
   }
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  :root {
+    --gutter: 1.25rem;
+    --section-pad-y: 3rem;
+  }
+}

@@ -135,3 +135,42 @@
     transform: none;
   }
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .feed {
+    margin-top: var(--space-32);
+  }
+
+  .head {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  .title {
+    font-size: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .more {
+    gap: var(--space-4);
+    font-size: 0.8125rem;
+  }
+
+  .grid {
+    grid-auto-columns: 60vw;
+    justify-content: start;
+    gap: var(--space-12);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: var(--space-16);
+  }
+
+  .caption {
+    padding: var(--space-12);
+    font-size: 0.875rem;
+  }
+}

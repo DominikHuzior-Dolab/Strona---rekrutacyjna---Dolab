@@ -272,3 +272,69 @@
 .source {
   color: var(--color-text-faint);
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .container {
+    padding: var(--space-32) var(--gutter) 0;
+  }
+
+  .lead {
+    padding-bottom: var(--space-16);
+  }
+
+  .brand {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .logoLink {
+    flex: none;
+  }
+
+  .description {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+
+  .tilesRow {
+    gap: var(--space-24);
+    padding-block: var(--space-8) var(--space-24);
+  }
+
+  .side {
+    width: 100%;
+    flex-direction: row-reverse;
+    gap: var(--space-16);
+  }
+
+  .side .label {
+    font-size: 0.875rem;
+  }
+
+  .contactInfo {
+    font-size: 0.9375rem;
+  }
+
+  .partners {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding-bottom: var(--space-8);
+  }
+
+  .partnersLabel {
+    margin: 0;
+  }
+
+  .partner {
+    font-size: 1rem;
+  }
+
+  .bottomBar {
+    gap: var(--space-8);
+    padding: var(--space-8) 0 var(--space-32);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+}

@@ -238,3 +238,56 @@
 .statusText {
   color: var(--color-text-muted);
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .form {
+    gap: var(--space-12);
+    padding: var(--space-16);
+  }
+
+  .row {
+    row-gap: var(--space-12);
+  }
+
+  .field,
+  .fieldset {
+    gap: 0.375rem;
+  }
+
+  .fieldset > legend {
+    margin-bottom: 0.375rem;
+  }
+
+  .label {
+    letter-spacing: 0;
+  }
+
+  .error {
+    min-height: 0;
+  }
+
+  .error:empty {
+    margin-top: -0.375rem;
+  }
+
+  .chips {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chip {
+    align-items: flex-start;
+    gap: var(--space-8);
+    padding: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .chipTitle {
+    line-height: 1.125rem;
+  }
+
+  .chipText {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}

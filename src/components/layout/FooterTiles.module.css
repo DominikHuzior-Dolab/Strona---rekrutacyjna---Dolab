@@ -164,3 +164,22 @@
     translate: none;
   }
 }
+
+/* Telefon */
+@media (max-width: 37.49rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile {
+    padding: 0.625rem;
+  }
+
+  .label {
+    font-size: 0.875rem;
+  }
+
+  .desc {
+    display: none;
+  }
+}

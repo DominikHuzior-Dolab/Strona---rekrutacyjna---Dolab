@@ -60,7 +60,6 @@ export function Modules() {
             className={styles.image}
             sizes="(max-width: 899px) 120vw, 48rem"
           />
-          <span className={styles.credit}>Ilustracja: AI</span>
         </div>
       </div>
     </Section>
