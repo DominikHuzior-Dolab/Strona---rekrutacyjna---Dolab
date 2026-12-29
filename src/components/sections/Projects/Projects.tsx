@@ -41,7 +41,7 @@ const PROJECTS: Project[] = [
 
 export function Projects() {
   return (
-    <Section id="projects" title="Realny wpływ na Dolny Śląsk">
+    <Section id="projects" title="Przykładowe projekty:" centered>
       <ul className={styles.grid}>
         {PROJECTS.map((project) => (
           <li key={project.title} className={`${cardStyles.card} ${styles.card}`}>

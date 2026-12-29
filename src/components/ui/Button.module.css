@@ -103,8 +103,6 @@
   font-size: var(--fs-sm);
   line-height: 1.3125rem;
   font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
 }
 
 .sm.primary {
@@ -115,13 +113,13 @@
   min-height: 3.75rem;
   padding: 0 var(--space-32);
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .md.secondary {
   padding: 0 var(--space-24);
   font-size: var(--fs-body);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .lg {
@@ -130,9 +128,7 @@
   padding: 0 var(--space-32);
   font-size: 1.25rem;
   line-height: 1.1;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .menu {
@@ -140,9 +136,7 @@
   width: 100%;
   min-height: 3.5rem;
   font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .menu.secondary {

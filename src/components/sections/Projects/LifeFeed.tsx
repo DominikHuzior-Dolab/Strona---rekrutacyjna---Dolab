@@ -74,7 +74,7 @@ export function LifeFeed() {
   return (
     <div className={styles.feed}>
       <div className={styles.head}>
-        <h3 className={styles.title}>Z życia DoLabu</h3>
+        <h3 className={styles.title}>Co tam u nas?</h3>
         <a
           href={INSTAGRAM_URL}
           target="_blank"

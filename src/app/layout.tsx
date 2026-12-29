@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import { CookieConsent } from "@/components/cookies/CookieConsent";
 import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import "./globals.css";
 
-const geist = Geist({
+// Pełny Geist w jednym pliku, z polskimi znakami. Bez pobierania z Google przy budowaniu.
+const geist = localFont({
+  src: "../assets/fonts/geist-pl.woff2",
   variable: "--font-geist",
-  subsets: ["latin", "latin-ext"],
+  weight: "100 900",
   display: "swap",
 });
 
