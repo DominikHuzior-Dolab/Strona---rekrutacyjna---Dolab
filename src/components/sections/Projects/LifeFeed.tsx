@@ -4,8 +4,8 @@ import cardStyles from "@/components/ui/Card.module.css";
 import { INSTAGRAM_URL } from "@/components/layout/navigation";
 import madeInWroclaw from "@/assets/images/projects/made-in-wroclaw.webp";
 import howWroclaw from "@/assets/images/projects/ig-how-wroclaw.webp";
-import ktoRobiRolki from "@/assets/images/projects/ig-kto-robi-rolki.webp";
-import wroclawCore from "@/assets/images/projects/ig-wroclaw-core.webp";
+import agenciAi from "@/assets/images/projects/ig-agenci-ai.webp";
+import googleWylacznik from "@/assets/images/projects/ig-google-wylacznik-ai.webp";
 import styles from "./LifeFeed.module.css";
 
 type Post = {
@@ -21,6 +21,7 @@ const POSTS: Post[] = [
     caption: "Made in Wrocław 2026",
     image: madeInWroclaw,
     alt: "Zespół z flagą stowarzyszenia przed wejściem na konferencję Made in Wrocław 2026",
+    href: "https://www.instagram.com/p/Dfxq_3uI9KA/",
   },
   {
     caption: "Rolka: how Wrocław must feel like",
@@ -30,17 +31,16 @@ const POSTS: Post[] = [
     video: true,
   },
   {
-    caption: "Rolka: kto ci robi rolki?",
-    image: ktoRobiRolki,
-    alt: "Kadr z rolki: rozmowa na czacie „Kto ci zrobił tę rolkę?”, odpowiedź „Ja.”",
-    href: "https://www.instagram.com/p/Dg5uOxDIi_e/",
-    video: true,
+    caption: "Karuzela: agenci AI mają mówić jednym językiem",
+    image: agenciAi,
+    alt: "Pierwszy slajd karuzeli „Agenci AI mają mówić jednym językiem.”: schemat wspólnego kontekstu OpenAI, Microsoft, Nvidia i Notion",
+    href: "https://www.instagram.com/p/DhTlri4CCXq/?img_index=1",
   },
   {
-    caption: "Karuzela: Wrocław core",
-    image: wroclawCore,
-    alt: "Pierwszy slajd karuzeli „Rondo o 16:30.”: mężczyzna na tle korka we Wrocławiu",
-    href: "https://www.instagram.com/p/DhWHv3oCMDT/",
+    caption: "Karuzela: Google i wyłącznik AI w szkołach",
+    image: googleWylacznik,
+    alt: "Pierwszy slajd karuzeli „Google płaci 1 mld $ i daje szkołom wyłącznik AI.”",
+    href: "https://www.instagram.com/p/Dhd_DgziBga/?img_index=1",
   },
 ];
 

@@ -48,9 +48,21 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17.625rem));
-  justify-content: center;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 17.625rem);
+  justify-content: safe center;
   gap: var(--space-24);
+  padding-bottom: var(--space-24);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.grid > li {
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 .tile {
