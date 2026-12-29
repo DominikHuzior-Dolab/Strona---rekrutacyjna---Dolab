@@ -7,15 +7,19 @@ import { submitApplication } from "./submitApplication";
 import styles from "./RecruitmentForm.module.css";
 
 const AREAS = [
-  "Technologia, AI i dane",
-  "Działania społeczne",
-  "Komunikacja",
-  "Koordynacja projektów",
+  { title: "AI i programowanie", text: "aplikacje, strony, boty" },
+  { title: "Dane i analizy", text: "mapy, otwarte dane, raporty" },
+  { title: "Druk 3D i sprzęt", text: "prototypy, elektronika" },
+  { title: "Warsztaty i wydarzenia", text: "szkoły, NGO, społeczność" },
+  { title: "Marketing i wideo", text: "social media, rolki, grafika" },
+  { title: "Projekty i granty", text: "wnioski, koordynacja, partnerzy" },
+  { title: "Startupy i biznes", text: "własny pomysł, MVP, pierwsi klienci" },
+  { title: "Badania i nauka", text: "testy technologii, publikacje, eksperymenty" },
 ] as const;
 
 const PLACES = [
   "Wrocław",
-  "powiat wrocławski",
+  "Okolice Wrocławia",
   "Inny powiat na Dolnym Śląsku",
   "Spoza Dolnego Śląska",
 ] as const;
@@ -30,9 +34,9 @@ function validate(data: FormData): Errors {
   const name = String(data.get("name") ?? "").trim();
   const email = String(data.get("email") ?? "").trim();
 
-  if (!name) errors.name = "Podaj imię lub pseudonim.";
+  if (!name) errors.name = "Podaj imię i nazwisko.";
   if (!EMAIL_PATTERN.test(email)) errors.email = "Podaj poprawny adres e-mail.";
-  if (data.getAll("areas").length === 0) errors.areas = "Wybierz co najmniej jeden moduł.";
+  if (data.getAll("areas").length === 0) errors.areas = "Zaznacz przynajmniej jedną rzecz.";
   if (!data.get("consent")) errors.consent = "Zaznacz zgodę, żebyśmy mogli odpowiedzieć.";
   return errors;
 }
@@ -93,12 +97,12 @@ export function RecruitmentForm() {
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="f-name" className={styles.label}>
-            Imię lub pseudonim
+            Imię i nazwisko
           </label>
           <input
             id="f-name"
             name="name"
-            autoComplete="given-name"
+            autoComplete="name"
             className={styles.input}
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={describedBy("name")}
@@ -129,12 +133,17 @@ export function RecruitmentForm() {
       </div>
 
       <fieldset className={styles.fieldset} aria-describedby={describedBy("areas")}>
-        <legend className={styles.label}>Moduł (obszar zaangażowania)</legend>
+        <legend className={styles.label}>
+          Co Cię kręci? <span className={styles.optional}>Możesz zaznaczyć kilka.</span>
+        </legend>
         <div className={styles.chips}>
-          {AREAS.map((area) => (
-            <label key={area} className={styles.chip}>
-              <input type="checkbox" name="areas" value={area} className={styles.checkbox} />
-              {area}
+          {AREAS.map(({ title, text }) => (
+            <label key={title} className={styles.chip}>
+              <input type="checkbox" name="areas" value={title} className={styles.checkbox} />
+              <span>
+                <span className={styles.chipTitle}>{title}</span>
+                <span className={styles.chipText}>{text}</span>
+              </span>
             </label>
           ))}
         </div>
@@ -152,6 +161,22 @@ export function RecruitmentForm() {
             <option key={place}>{place}</option>
           ))}
         </select>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="f-portfolio" className={styles.label}>
+          Link do portfolio <span className={styles.optional}>Opcjonalnie.</span>
+        </label>
+        <input
+          id="f-portfolio"
+          name="portfolio"
+          inputMode="url"
+          autoComplete="url"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="LinkedIn, Instagram, GitHub..."
+          className={styles.input}
+        />
       </div>
 
       <div className={styles.field}>
