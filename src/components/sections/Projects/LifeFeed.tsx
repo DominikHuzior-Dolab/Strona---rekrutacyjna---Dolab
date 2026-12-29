@@ -14,6 +14,8 @@ type Post = {
   alt: string;
   href?: string;
   video?: boolean;
+  /** Kadr dla zdjęć wyższych niż 4:5 (object-position). */
+  position?: string;
 };
 
 const POSTS: Post[] = [
@@ -22,12 +24,14 @@ const POSTS: Post[] = [
     image: madeInWroclaw,
     alt: "Zespół z flagą stowarzyszenia przed wejściem na konferencję Made in Wrocław 2026",
     href: "https://www.instagram.com/p/Dfxq_3uI9KA/",
+    position: "50% 67%",
   },
   {
     caption: "Rolka: how Wrocław must feel like",
     image: howWroclaw,
     alt: "Kadr z rolki: turyści fotografują wrocławskiego krasnala na tle ratusza",
     href: "https://www.instagram.com/p/Dgxd4YlIf4S/",
+    position: "50% 38%",
     video: true,
   },
   {
@@ -51,6 +55,7 @@ function TileContent({ post }: { post: Post }) {
         src={post.image}
         alt={post.alt}
         className={styles.image}
+        style={{ objectPosition: post.position }}
         sizes="(max-width: 599px) 80vw, (max-width: 1023px) 40vw, 18rem"
       />
       {post.video && (
