@@ -12,7 +12,7 @@ const STEPS = [
   {
     number: step01,
     title: "Napisz, co Cię kręci",
-    text: "Kilka pól w formularzu, bez CV i listu motywacyjnego. Nie wiesz jeszcze, co wybrać? Też napisz.",
+    text: "Kilka pól w formularzu, bez CV i listu motywacyjnego. Nie wiesz jeszcze, co wybrać? Zaznacz kilka.",
   },
   {
     number: step02,
