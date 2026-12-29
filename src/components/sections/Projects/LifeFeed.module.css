@@ -5,7 +5,7 @@
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-12) var(--space-24);
   margin-bottom: var(--space-24);
@@ -26,21 +26,40 @@
 
 .more {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: var(--space-8);
-  min-height: var(--tap);
-  font-size: var(--fs-small);
-  font-weight: 700;
+  min-height: 3rem;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-a08);
+  color: var(--color-accent);
   text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-soft),
+    background-color var(--dur-fast) ease,
+    box-shadow 0.25s ease;
 }
 
-.more svg {
-  transition: transform var(--dur-fast) ease;
+.more svg:last-child {
+  transition: transform 0.25s var(--ease-soft);
+}
+
+.more:active {
+  transform: scale(0.96);
 }
 
 @media (hover: hover) {
-  .more:hover svg {
-    transform: translate(2px, -2px);
+  .more:hover {
+    transform: scale(1.12);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    box-shadow: 0 0 32px rgba(250, 188, 6, 0.5);
+  }
+
+  .more:hover svg:last-child {
+    transform: translate(3px, -3px);
   }
 }
 
@@ -127,10 +146,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .more svg {
+  .more,
+  .more svg:last-child {
     transition: none;
   }
 
+  .more:hover,
+  .more:hover svg:last-child,
   a.tile:hover .image {
     transform: none;
   }
@@ -152,11 +174,6 @@
   .title {
     font-size: 1.25rem;
     white-space: nowrap;
-  }
-
-  .more {
-    gap: var(--space-4);
-    font-size: 0.8125rem;
   }
 
   .grid {
