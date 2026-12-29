@@ -1,0 +1,117 @@
+.banner {
+  position: fixed;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  z-index: 30;
+  width: min(30rem, calc(100% - 2 * var(--space-16)));
+  max-height: calc(100dvh - 2 * var(--space-16));
+  overflow-y: auto;
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-bold);
+}
+
+.text {
+  margin-top: var(--space-8);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+/* Wszystkie przyciski wyglądają tak samo, żeby odmowa była równie łatwa jak zgoda. */
+.button {
+  flex: 1 1 auto;
+  min-height: var(--tap);
+  padding: 0 var(--space-16);
+  background-color: transparent;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-a08);
+  }
+}
+
+.dialog {
+  width: min(34rem, calc(100% - 2 * var(--space-16)));
+  max-height: calc(100dvh - 2 * var(--space-16));
+  padding: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.settings {
+  padding: var(--space-24);
+}
+
+.options {
+  margin-top: var(--space-16);
+}
+
+.option {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-line);
+  cursor: pointer;
+}
+
+.option:has(:disabled) {
+  cursor: default;
+}
+
+.checkbox {
+  flex: none;
+  width: var(--checkbox);
+  height: var(--checkbox);
+  margin: var(--space-4) 0 0;
+  accent-color: var(--color-accent);
+}
+
+.optionTitle,
+.optionText {
+  display: block;
+}
+
+.optionTitle {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.optionText {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}

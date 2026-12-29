@@ -24,6 +24,19 @@
   max-width: var(--hero-copy-max);
 }
 
+.badge {
+  width: fit-content;
+  margin-bottom: var(--space-16);
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-label);
+}
+
 .title {
   font-size: var(--fs-h1);
   line-height: var(--lh-tight);

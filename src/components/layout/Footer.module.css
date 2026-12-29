@@ -257,6 +257,13 @@
   }
 }
 
+.legalButton {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
 .source {
   color: var(--color-text-faint);
 }

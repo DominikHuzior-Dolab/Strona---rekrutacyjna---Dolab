@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { CONTACT_EMAIL, PRIVACY_URL } from "@/components/layout/navigation";
 import { buttonClassName } from "@/components/ui/Button";
+import { submitApplication } from "./submitApplication";
 import styles from "./RecruitmentForm.module.css";
 
 const AREAS = [
@@ -18,7 +20,6 @@ const PLACES = [
   "Spoza Dolnego Śląska",
 ] as const;
 
-const PRIVACY_URL = "https://www.dolnyslask.tech/polityka-prywatnosci";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Field = "name" | "email" | "areas" | "consent";
@@ -42,16 +43,18 @@ export function RecruitmentForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
   const revalidate = () => {
     if (submitted && formRef.current) setErrors(validate(new FormData(formRef.current)));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "sending") return;
     const form = event.currentTarget;
-    const nextErrors = validate(new FormData(form));
+    const data = new FormData(form);
+    const nextErrors = validate(data);
     setSubmitted(true);
     setErrors(nextErrors);
 
@@ -61,10 +64,11 @@ export function RecruitmentForm() {
       return;
     }
 
-    setSent(true);
+    setStatus("sending");
+    setStatus((await submitApplication(data)) ? "sent" : "failed");
   };
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div role="status" className={styles.status}>
         <h3 className={styles.statusTitle}>Zgłoszenie dotarło. Dziękujemy.</h3>
@@ -175,9 +179,25 @@ export function RecruitmentForm() {
         </p>
       </div>
 
-      <button type="submit" className={buttonClassName("primary", "submit")}>
-        Wyślij zgłoszenie
+      {/* Pułapka na boty: ludzie tego pola nie widzą. */}
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} aria-hidden="true" />
+
+      <button
+        type="submit"
+        className={buttonClassName("primary", "submit")}
+        aria-disabled={status === "sending"}
+      >
+        {status === "sending" ? "Wysyłam..." : "Wyślij zgłoszenie"}
       </button>
+
+      <p role="alert" className={styles.error}>
+        {status === "failed" && (
+          <>
+            Nie udało się wysłać zgłoszenia. Spróbuj ponownie albo napisz na{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </>
+        )}
+      </p>
 
       <p className={styles.note}>
         Administratorem danych jest Dolnośląskie Laboratorium Nowych Technologii.{" "}

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import crest from "@/assets/images/crest-dlnt.webp";
+import { CookieSettingsButton } from "@/components/cookies/CookieSettingsButton";
+import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import { FooterTiles } from "./FooterTiles";
-import { HOME_URL, INSTAGRAM_URL, ORG_NAME } from "./navigation";
+import { CONTACT_EMAIL, HOME_URL, INSTAGRAM_URL, ORG_NAME, PRIVACY_URL } from "./navigation";
 import styles from "./Footer.module.css";
-
-const EMAIL = "kontakt@dolnyslask.tech";
 
 export function Footer() {
   return (
@@ -23,9 +23,9 @@ export function Footer() {
             </p>
           </div>
 
-          <a href={`mailto:${EMAIL}`} className={styles.mailCta}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.mailCta}>
             <span className={styles.label}>Napisz do nas</span>
-            <span className={styles.mailText}>{EMAIL}</span>
+            <span className={styles.mailText}>{CONTACT_EMAIL}</span>
           </a>
         </div>
 
@@ -66,8 +66,8 @@ export function Footer() {
             <div>
               <h2 className={styles.label}>Kontakt</h2>
               <div className={styles.contactInfo}>
-                <a href={`mailto:${EMAIL}`} className={styles.plainLink}>
-                  {EMAIL}
+                <a href={`mailto:${CONTACT_EMAIL}`} className={styles.plainLink}>
+                  {CONTACT_EMAIL}
                 </a>
                 <p>Wrocław, Dolny Śląsk</p>
               </div>
@@ -91,9 +91,12 @@ export function Footer() {
         <div className={styles.bottomBar}>
           <p>© 2026 {ORG_NAME}</p>
           <div className={styles.legal}>
-            <a href={`${HOME_URL}/polityka-prywatnosci`} className={styles.legalLink}>
+            <a href={PRIVACY_URL} className={styles.legalLink}>
               Polityka prywatności
             </a>
+            {COOKIES_ENABLED && (
+              <CookieSettingsButton className={`${styles.legalLink} ${styles.legalButton}`} />
+            )}
             <span>KRS: 0001265266 · NIP: 8993064416 · REGON: 545266523</span>
             <span className={styles.source}>Granice na mapie: PRG, GUGiK</span>
           </div>

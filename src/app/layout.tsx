@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { CookieConsent } from "@/components/cookies/CookieConsent";
+import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import "./globals.css";
 
 const geist = Geist({
@@ -32,7 +34,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pl" className={geist.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {COOKIES_ENABLED && <CookieConsent />}
+      </body>
     </html>
   );
 }
