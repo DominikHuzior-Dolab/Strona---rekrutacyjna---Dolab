@@ -10,7 +10,7 @@ const AREAS = [
   { title: "AI i programowanie", text: "aplikacje, strony, boty" },
   { title: "Dane i analizy", text: "mapy, otwarte dane, raporty" },
   { title: "Druk 3D i sprzęt", text: "prototypy, elektronika" },
-  { title: "Warsztaty i wydarzenia", text: "szkoły, NGO, społeczność" },
+  { title: "Warsztaty i wydarzenia", text: "NGO, społeczność" },
   { title: "Marketing i wideo", text: "social media, rolki, grafika" },
   { title: "Projekty i granty", text: "wnioski, koordynacja, partnerzy" },
   { title: "Startupy i biznes", text: "własny pomysł, MVP, pierwsi klienci" },
