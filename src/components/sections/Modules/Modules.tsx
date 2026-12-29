@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import Image from "next/image";
-import prototype from "@/assets/images/prototyp.webp";
+import futureCity from "@/assets/images/wroclaw-przyszlosci.webp";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
@@ -64,12 +64,12 @@ export function Modules() {
         </div>
         <div className={styles.media}>
           <Image
-            src={prototype}
+            src={futureCity}
             alt=""
             className={styles.image}
             sizes="(max-width: 899px) 100vw, 30rem"
           />
-          <span className={styles.credit}>Ilustracja: AI</span>
+          <span className={styles.credit}>Wizja Wrocławia: AI</span>
         </div>
       </div>
       <ul className={styles.areas} aria-label="Obszary, w których możesz działać">
