@@ -179,7 +179,6 @@ export function RecruitmentForm() {
         </p>
       </div>
 
-      {/* Pułapka na boty: ludzie tego pola nie widzą. */}
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} aria-hidden="true" />
 
       <button

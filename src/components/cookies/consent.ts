@@ -1,14 +1,9 @@
-/*
- * Zgoda na cookies wspólna ze stroną główną dolnyslask.tech: ta sama nazwa ciasteczka,
- * wersja, format i domena. Zmiana tutaj wymaga takiej samej zmiany na stronie głównej.
- */
 const COOKIE_NAME = "dolab_consent";
 const CONSENT_VERSION = 1;
-const MAX_AGE_SECONDS = 15552000; // 180 dni, jak w polityce prywatności
+const MAX_AGE_SECONDS = 180 * 24 * 60 * 60;
 const SHARED_DOMAIN = "dolnyslask.tech";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-/** Bez analityki nie ma o co pytać, więc baner i link w stopce są ukryte. */
 export const COOKIES_ENABLED = Boolean(GA_ID);
 
 export type Consent = { analytics: boolean; ads: boolean };
@@ -35,10 +30,10 @@ export function parseConsent(raw: string | null): Consent | null {
     ) {
       return { analytics: value.analytics, ads: value.ads };
     }
+    return null;
   } catch {
-    // Uszkodzone ciasteczko traktujemy jak brak wyboru.
+    return null;
   }
-  return null;
 }
 
 const listeners = new Set<() => void>();
@@ -71,7 +66,6 @@ function googleConsent({ analytics, ads }: Consent) {
   };
 }
 
-/** Skrypt Google wczytuje się dopiero po zgodzie. Bez NEXT_PUBLIC_GA_ID nie wczytuje się wcale. */
 export function applyConsent(consent: Consent) {
   if (window.gtag) {
     window.gtag("consent", "update", googleConsent(consent));
@@ -81,7 +75,6 @@ export function applyConsent(consent: Consent) {
 
   const dataLayer = (window.dataLayer ??= []);
   window.gtag = function gtag() {
-    // Google wymaga obiektu `arguments`, zwykła tablica nie zadziała.
     // eslint-disable-next-line prefer-rest-params
     dataLayer.push(arguments);
   };

@@ -2,22 +2,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
-  padding: var(--form-pad);
+  padding: 1.5rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(var(--color-surface-form), var(--color-surface-form)) padding-box,
+    linear-gradient(#141414, #141414) padding-box,
     conic-gradient(
         from var(--beam-angle),
-        var(--color-accent-a30) 0deg,
-        var(--color-accent-a30) 250deg,
-        var(--color-accent-light) 300deg,
+        rgba(250, 188, 6, 0.3) 0deg,
+        rgba(250, 188, 6, 0.3) 250deg,
+        #fde68a 300deg,
         var(--color-accent) 315deg,
-        var(--color-accent-a30) 350deg
+        rgba(250, 188, 6, 0.3) 350deg
       )
       border-box;
-  box-shadow: var(--shadow-form);
-  animation: beam var(--dur-beam) linear infinite;
+  box-shadow: 0 0 40px rgba(250, 188, 6, 0.15);
+  animation: beam 6s linear infinite;
 }
 
 @keyframes beam {
@@ -40,7 +40,7 @@
 }
 
 .row > .field {
-  flex: 1 1 var(--field-basis);
+  flex: 1 1 13.75rem;
 }
 
 .field {
@@ -52,13 +52,13 @@
 .label {
   padding: 0;
   font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .optional {
-  font-weight: var(--fw-regular);
+  font-weight: 400;
   color: var(--color-text-muted);
 }
 
@@ -66,27 +66,27 @@
   min-height: var(--tap);
   padding: var(--space-12);
   font-size: var(--fs-small);
-  line-height: var(--lh-input);
-  font-weight: var(--fw-regular);
+  line-height: 1.375rem;
+  font-weight: 400;
   letter-spacing: 0;
   color: var(--color-text);
   background: var(--color-bg);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
   transition:
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
 .input:focus,
 .input:focus-visible {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: var(--shadow-field-focus);
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 16px rgba(250, 188, 6, 0.3);
 }
 
 .input[aria-invalid="true"] {
-  border: 1.5px solid var(--color-error);
+  border: 1.5px solid #f97066;
 }
 
 .textarea {
@@ -94,10 +94,10 @@
 }
 
 .error {
-  min-height: var(--lh-caption);
+  min-height: 1.125rem;
   font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-  color: var(--color-error);
+  line-height: 1.125rem;
+  color: #f97066;
 }
 
 .fieldset {
@@ -116,7 +116,7 @@
 
 .chips {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--chip-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   gap: var(--space-8);
 }
 
@@ -131,15 +131,15 @@
   font-size: var(--fs-label);
   cursor: pointer;
   transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
 .chip:has(input:checked) {
   border-color: var(--color-accent);
   background-color: var(--color-accent-a08);
-  box-shadow: var(--shadow-chip-on);
+  box-shadow: 0 0 16px rgba(250, 188, 6, 0.2);
 }
 
 .chip:has(input:focus-visible) {
@@ -164,7 +164,7 @@
   }
 
   .chip:active {
-    box-shadow: var(--shadow-chip-on);
+    box-shadow: 0 0 16px rgba(250, 188, 6, 0.2);
   }
 }
 
@@ -181,7 +181,7 @@
   gap: var(--space-12);
   align-items: flex-start;
   font-size: var(--fs-sm);
-  line-height: var(--lh-sm);
+  line-height: 1.3125rem;
   color: var(--color-text-soft);
   cursor: pointer;
 }
@@ -192,24 +192,24 @@
 
 .note {
   font-size: var(--fs-caption);
-  line-height: var(--lh-note);
+  line-height: 1.25rem;
   color: var(--color-text-muted);
 }
 
 .status {
-  padding: var(--form-pad);
-  background: var(--color-surface-form);
+  padding: 1.5rem;
+  background: #141414;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-status);
+  box-shadow: 0 0 40px rgba(250, 188, 6, 0.2);
 }
 
 .statusTitle {
   margin-bottom: var(--space-8);
-  font-size: var(--fs-status);
-  line-height: var(--lh-status);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-status);
+  font-size: 2rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .statusText {

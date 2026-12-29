@@ -26,7 +26,6 @@ const OPTIONS = [
 ] as const;
 
 export function CookieConsent() {
-  // undefined = serwer i hydratacja: nie wiemy jeszcze, czy wybór już zapadł.
   const raw = useSyncExternalStore<string | null | undefined>(
     subscribeConsent,
     readRawConsent,

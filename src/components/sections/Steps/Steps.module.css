@@ -2,7 +2,7 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--step-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--space-32);
 }
 
@@ -12,23 +12,23 @@
 
 .number {
   margin-bottom: var(--space-16);
-  font-size: var(--fs-step);
+  font-size: 4rem;
   line-height: 1;
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-step);
+  font-weight: 600;
+  letter-spacing: -0.04em;
   color: var(--color-accent);
 }
 
 .title {
   margin-bottom: var(--space-8);
   font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  font-weight: var(--fw-semibold);
+  line-height: 1.75rem;
+  font-weight: 600;
 }
 
 .text {
   font-size: var(--fs-small);
-  line-height: var(--lh-text);
+  line-height: 1.5625rem;
   color: var(--color-text-muted);
 }
 

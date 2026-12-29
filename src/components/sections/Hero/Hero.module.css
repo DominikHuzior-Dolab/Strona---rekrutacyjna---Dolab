@@ -5,7 +5,7 @@
 }
 
 .inner {
-  padding: var(--hero-pad-top) var(--gutter) var(--hero-pad-bottom);
+  padding: 4.5rem var(--gutter) 4.5rem;
 }
 
 .container {
@@ -20,8 +20,8 @@
 }
 
 .copy {
-  flex: 1 1 var(--hero-copy-basis);
-  max-width: var(--hero-copy-max);
+  flex: 1 1 32.5rem;
+  max-width: 38.75rem;
 }
 
 .badge {
@@ -32,16 +32,22 @@
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-  font-weight: var(--fw-medium);
+  line-height: 1.125rem;
+  font-weight: 500;
   color: var(--color-text-label);
 }
 
 .title {
-  font-size: var(--fs-h1);
-  line-height: var(--lh-tight);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-h1);
+  font-size: 2.125rem;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 75rem) {
+  .title {
+    font-size: 3rem;
+  }
 }
 
 .accent {
@@ -51,8 +57,8 @@
 .lead {
   margin-top: var(--space-24);
   max-width: 56ch;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: 1.125rem;
+  line-height: 1.875rem;
   color: var(--color-text-soft);
 }
 
@@ -64,8 +70,8 @@
 }
 
 .mapWrap {
-  flex: 1 1 var(--hero-map-basis);
-  min-width: min(100%, var(--hero-map-min));
-  max-width: var(--hero-copy-max);
+  flex: 1 1 26.25rem;
+  min-width: min(100%, 18.75rem);
+  max-width: 38.75rem;
   margin: 0 auto;
 }

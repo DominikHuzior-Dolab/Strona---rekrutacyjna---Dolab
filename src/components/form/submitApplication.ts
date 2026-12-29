@@ -1,14 +1,9 @@
 import { ORG_NAME } from "@/components/layout/navigation";
 
-/*
- * Wysyłka przez Web3Forms, tak jak na stronie głównej. Klucz jest publiczny z założenia:
- * pozwala tylko wysłać wiadomość na skrzynkę, dla której go utworzono.
- */
 const ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const TIMEOUT_MS = 15000;
 
-/** Zwraca true tylko wtedy, gdy Web3Forms potwierdzi przyjęcie zgłoszenia. */
 export async function submitApplication(data: FormData): Promise<boolean> {
   if (!ACCESS_KEY) {
     console.warn("Brak NEXT_PUBLIC_WEB3FORMS_KEY, zgłoszenie nie zostało wysłane.");

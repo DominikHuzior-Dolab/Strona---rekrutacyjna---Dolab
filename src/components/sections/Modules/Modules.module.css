@@ -2,23 +2,23 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.625rem), 1fr));
   gap: var(--space-32);
 }
 
 .card {
-  min-height: var(--module-card-min-h);
+  min-height: 15rem;
   padding: var(--space-32);
 }
 
 .icon {
   display: block;
-  width: var(--icon-module);
-  height: var(--icon-module);
+  width: 4rem;
+  height: 4rem;
   margin-bottom: var(--space-32);
   overflow: visible;
   stroke: var(--color-accent);
-  filter: var(--glow-icon);
+  filter: drop-shadow(0 0 3px rgba(250, 188, 6, 0.75)) drop-shadow(0 0 8px rgba(250, 188, 6, 0.35));
 }
 
 .iconBed {
@@ -38,12 +38,12 @@
 .title {
   margin-bottom: var(--space-12);
   font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  font-weight: var(--fw-semibold);
+  line-height: 1.75rem;
+  font-weight: 600;
 }
 
 .text {
   font-size: var(--fs-small);
-  line-height: var(--lh-text);
+  line-height: 1.5625rem;
   color: var(--color-text-muted);
 }

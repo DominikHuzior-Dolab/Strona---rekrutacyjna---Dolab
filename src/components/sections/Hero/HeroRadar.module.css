@@ -19,17 +19,17 @@
   background-size: var(--grid-unit) var(--grid-unit);
   -webkit-mask-image: radial-gradient(
     circle at var(--rx) var(--ry),
-    transparent calc(var(--radar-r) - var(--radar-band)),
+    transparent calc(var(--radar-r) - 80px),
     #000 var(--radar-r),
-    transparent calc(var(--radar-r) + var(--radar-band))
+    transparent calc(var(--radar-r) + 80px)
   );
   mask-image: radial-gradient(
     circle at var(--rx) var(--ry),
-    transparent calc(var(--radar-r) - var(--radar-band)),
+    transparent calc(var(--radar-r) - 80px),
     #000 var(--radar-r),
-    transparent calc(var(--radar-r) + var(--radar-band))
+    transparent calc(var(--radar-r) + 80px)
   );
-  animation: ripple var(--dur-ripple) var(--ease-ripple) both;
+  animation: ripple 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
 }
 
 .pulse {
@@ -41,7 +41,7 @@
   margin: calc(var(--pulse-size) / -2) 0 0 calc(var(--pulse-size) / -2);
   border-radius: 50%;
   background: var(--color-accent);
-  animation: pulse var(--dur-pulse) ease-out both;
+  animation: pulse 2.4s ease-out both;
 }
 
 @keyframes ripple {
@@ -50,7 +50,7 @@
     opacity: 1;
   }
   100% {
-  --radar-r: var(--radar-reach);
+  --radar-r: 1400px;
     opacity: 0;
   }
 }

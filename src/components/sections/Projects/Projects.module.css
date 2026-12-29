@@ -2,14 +2,20 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--project-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   gap: var(--space-32);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  padding: var(--project-pad);
+  padding: 1.25rem;
+}
+
+@media (min-width: 75rem) {
+  .card {
+    padding: 2rem;
+  }
 }
 
 .shot {
@@ -19,7 +25,7 @@
   object-fit: cover;
   object-position: top left;
   border-radius: var(--radius-sm);
-  background: var(--color-surface-placeholder);
+  background: #222222;
 }
 
 .head {
@@ -32,10 +38,16 @@
 }
 
 .title {
-  font-size: var(--fs-project);
-  line-height: var(--lh-heading);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-status);
+  font-size: 1.3125rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 75rem) {
+  .title {
+    font-size: 2rem;
+  }
 }
 
 .badge {
@@ -48,9 +60,9 @@
   background: var(--color-bg);
   color: var(--color-accent);
   font-size: var(--fs-xs);
-  line-height: var(--lh-xs);
-  font-weight: var(--fw-extrabold);
-  letter-spacing: var(--ls-badge);
+  line-height: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -65,7 +77,7 @@
 
 .text {
   font-size: var(--fs-small);
-  line-height: var(--lh-relaxed);
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 

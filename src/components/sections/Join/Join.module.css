@@ -13,16 +13,16 @@
 }
 
 .intro {
-  flex: 1 1 var(--join-intro-basis);
-  max-width: var(--join-intro-max);
+  flex: 1 1 20rem;
+  max-width: 26.25rem;
 }
 
 .title {
   margin-bottom: var(--space-16);
   font-size: var(--fs-h2);
-  line-height: var(--lh-heading);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-h2);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .text {
@@ -30,7 +30,7 @@
 }
 
 .formWrap {
-  flex: 1 1 var(--join-form-basis);
-  max-width: var(--join-form-max);
+  flex: 1 1 30rem;
+  max-width: 40rem;
   min-width: 0;
 }

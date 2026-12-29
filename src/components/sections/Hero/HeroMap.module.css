@@ -8,7 +8,7 @@
   border: 0;
   border-radius: var(--radius-md);
   cursor: pointer;
-  filter: var(--glow-map-drop);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7));
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -28,11 +28,11 @@
 }
 
 .outline {
-  fill: var(--color-accent-a04);
+  fill: rgba(250, 188, 6, 0.04);
   stroke: var(--color-accent);
   stroke-width: 2.5;
   stroke-linejoin: round;
-  filter: var(--glow-outline);
+  filter: drop-shadow(0 0 6px rgba(250, 188, 6, 0.8)) drop-shadow(0 0 18px rgba(250, 188, 6, 0.35));
 }
 
 .roadBeds {
@@ -52,7 +52,7 @@
 .roads path {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  filter: var(--glow-road);
+  filter: drop-shadow(0 0 4px rgba(250, 188, 6, 0.8));
   animation: draw var(--duration) linear var(--delay) both;
 }
 
@@ -72,9 +72,9 @@
   stroke-linejoin: round;
   paint-order: stroke;
   font-family: var(--font-sans);
-  font-size: var(--fs-map-town);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-map-town);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
   animation: fade 0.4s ease-out var(--delay) both;
 }
 
@@ -82,7 +82,7 @@
   fill: var(--color-accent);
   stroke: var(--color-bg);
   stroke-width: 3;
-  filter: var(--glow-city);
+  filter: drop-shadow(0 0 8px rgba(250, 188, 6, 0.9));
 }
 
 .cityLabel {
@@ -92,9 +92,9 @@
   stroke-linejoin: round;
   paint-order: stroke;
   font-family: var(--font-sans);
-  font-size: var(--fs-map-city);
-  font-weight: var(--fw-extrabold);
-  letter-spacing: var(--ls-map-city);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
 }
 
 @keyframes draw {
