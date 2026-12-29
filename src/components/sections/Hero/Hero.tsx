@@ -10,7 +10,7 @@ export function Hero() {
       <HeroRadar className={styles.inner}>
         <div className={styles.container}>
           <div className={styles.copy}>
-            <p className={styles.badge}>Stowarzyszenie non-profit</p>
+            <p className={styles.badge}>Think-do tank</p>
             <h1 id="hero-title" className={styles.title}>
               Dołącz do laboratorium.
               <br />
