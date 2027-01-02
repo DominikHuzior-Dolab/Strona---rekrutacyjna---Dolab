@@ -6,6 +6,6 @@ export const NAV_LINKS = [
 
 export const HOME_URL = "https://www.dolnyslask.tech";
 export const PRIVACY_URL = `${HOME_URL}/polityka-prywatnosci`;
-export const CONTACT_EMAIL = "dolab@dolnyslask.tech";
+export const CONTACT_EMAIL = "kontakt@dolnyslask.tech";
 export const ORG_NAME = "Dolnośląskie Laboratorium Nowych Technologii";
 export const INSTAGRAM_URL = "https://www.instagram.com/dolnyslask.tech";

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { CookieConsent } from "@/components/cookies/CookieConsent";
-import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import "./globals.css";
 
 const geist = localFont({
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={geist.variable}>
       <body>
         {children}
-        {COOKIES_ENABLED && <CookieConsent />}
+        <CookieConsent />
       </body>
     </html>
   );

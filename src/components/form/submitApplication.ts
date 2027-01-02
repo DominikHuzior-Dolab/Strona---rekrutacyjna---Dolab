@@ -1,15 +1,10 @@
 import { ORG_NAME } from "@/components/layout/navigation";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const ACCESS_KEY = "d136d21c-2aeb-4833-b982-9489da9c9b8a";
 const TIMEOUT_MS = 15000;
 
 export async function submitApplication(data: FormData): Promise<boolean> {
-  if (!ACCESS_KEY) {
-    console.warn("Brak NEXT_PUBLIC_WEB3FORMS_KEY, zgłoszenie nie zostało wysłane.");
-    return false;
-  }
-
   const text = (name: string) => String(data.get(name) ?? "").trim();
 
   try {

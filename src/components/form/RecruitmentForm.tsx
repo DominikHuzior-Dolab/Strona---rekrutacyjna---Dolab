@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { trackApplicationSent } from "@/components/cookies/consent";
 import { CONTACT_EMAIL, PRIVACY_URL } from "@/components/layout/navigation";
 import { buttonClassName } from "@/components/ui/Button";
 import { submitApplication } from "./submitApplication";
@@ -69,7 +70,9 @@ export function RecruitmentForm() {
     }
 
     setStatus("sending");
-    setStatus((await submitApplication(data)) ? "sent" : "failed");
+    const sent = await submitApplication(data);
+    setStatus(sent ? "sent" : "failed");
+    if (sent) trackApplicationSent();
   };
 
   if (status === "sent") {

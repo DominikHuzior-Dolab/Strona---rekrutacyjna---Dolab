@@ -1,7 +1,6 @@
 import Image from "next/image";
 import crest from "@/assets/images/crest-dlnt.webp";
 import { CookieSettingsButton } from "@/components/cookies/CookieSettingsButton";
-import { COOKIES_ENABLED } from "@/components/cookies/consent";
 import { FooterTiles } from "./FooterTiles";
 import { CONTACT_EMAIL, HOME_URL, INSTAGRAM_URL, ORG_NAME, PRIVACY_URL } from "./navigation";
 import styles from "./Footer.module.css";
@@ -94,9 +93,7 @@ export function Footer() {
             <a href={PRIVACY_URL} className={styles.legalLink}>
               Polityka prywatności
             </a>
-            {COOKIES_ENABLED && (
-              <CookieSettingsButton className={`${styles.legalLink} ${styles.legalButton}`} />
-            )}
+            <CookieSettingsButton className={`${styles.legalLink} ${styles.legalButton}`} />
             <span>KRS: 0001265266 · NIP: 8993064416 · REGON: 545266523</span>
             <span className={styles.source}>Granice na mapie: PRG, GUGiK</span>
           </div>

@@ -68,8 +68,9 @@ export function CookieConsent() {
             Szanujemy Twoją prywatność
           </h2>
           <p className={styles.text}>
-            Używamy plików cookie, żeby mierzyć ruch na stronie i skuteczność naszych reklam. Robimy
-            to tylko za Twoją zgodą. Szczegóły w <a href={PRIVACY_URL}>polityce prywatności</a>.
+            Chcemy użyć plików cookie, żeby mierzyć ruch na stronie i sprawdzać przez Google Ads, czy
+            reklama doprowadziła do zgłoszenia. Robimy to tylko za Twoją zgodą. Szczegóły w{" "}
+            <a href={PRIVACY_URL}>polityce prywatności</a>.
           </p>
           <div className={styles.actions}>
             <button
